@@ -67,7 +67,7 @@ print(f"Retrieved {len(all_transactions)} transactions.")
 # 5. Format for your Blog / Email
 print(f"Found {len(all_transactions)} transactions in the last week:\n")
 for tx in all_transactions:
-    user = tx.get("user", "Unknown User")
+    user = tx.get("connection", {}).get("user", {}).get("full_name", "Unknown User")
     date_str = tx.get("timestamp")
     if date_str is not None:
         date_str = datetime.datetime.fromtimestamp(date_str, datetime.timezone.utc).date()
@@ -78,6 +78,6 @@ for tx in all_transactions:
     print(f"Transaction details: {tx}")
     for change in tx.get("changes", []):
         print(f"Change details: {change}")
-        obj_type = change.get("object_type") # e.g., 'person', 'family', 'event'
-        action = change.get("action")       # e.g., 'add', 'update', 'delete'
+        obj_type = change.get("obj_class") # e.g., 'person', 'family', 'event'
+        action = change.get("trans_type")       # e.g., 'add', 'update', 'delete'
         print(f"  - {action}: {obj_type}")
